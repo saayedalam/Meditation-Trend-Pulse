@@ -1,3 +1,5 @@
+streamlit>=1.42,<2
+altair>=5,<7
 numpy
 pandas
 pytrends
@@ -5,6 +7,4 @@ matplotlib
 prophet
 cmdstanpy
 scikit-learn
-altair
-streamlit
 pycountry

@@ -51,7 +51,7 @@ space(1)
 
 intro_html = """
 🌐 This page reveals the global rhythm of search interest in meditation-related topics — including <strong>mindfulness</strong>, <strong>breathwork</strong>, and <strong>guided meditation</strong>.<br/><br/>
-Built with data from <strong>Google Trends</strong>, it captures long-term growth, seasonal shifts, and spikes tied to cultural events, crises, and collective curiosity.<br/><br/>
+Built with data from <strong>Google Trends</strong>, it shows long-term patterns, seasonal variation, and notable peaks. These patterns are descriptive and do not identify what caused a change.<br/><br/>
 🎯 <span style="color:#5B21B6; font-weight: 600;">Use the tools below to filter keywords, adjust time windows, and surface the stories hidden in the trends.</span><br/><br/>
 🧘 <em>Whether you're a researcher, wellness coach, or mindful observer — this is your window into how the world is tuning inward.</em>
 """
@@ -79,9 +79,9 @@ render_section_card(
     icon="🧿",
     content_paragraph="This line chart illustrates how global interest in each keyword has evolved over time.",
     content_list=[
-        "📈 See growth in mindfulness, breathwork, and related practices year by year.",
-        "🌀 Spot seasonal patterns — such as New Year peaks or post-pandemic surges.",
-        "🔍 Explore spikes tied to world events, news, or viral trends.",
+        "📈 Compare how relative interest changes across meditation-related search terms.",
+        "🌀 Look for recurring seasonal patterns and changes over time.",
+        "🔍 Identify notable peaks for further investigation without assuming their cause.",
         "💡 Use the filters below to explore specific keywords and time periods.",
     ],
     gradient_color=CHAKRA_HEART,
@@ -157,18 +157,18 @@ else:
 # Section 2 — 5-Year % Change
 # ─────────────────────────────────────────────────────────────
 render_section_header(
-    title="5-Year Growth or Decline by Search Term",
+    title="Start-to-End Change Across the 5-Year Window",
     emoji="📈",
     color_hex=CHAKRA_HEART,
 )
 
 render_section_card(
     icon="📋",
-    content_paragraph="This table shows how global interest in each search term has changed over the past 5 years, based on Google Trends data.",
+    content_paragraph="This table compares the first and last weekly relative-interest scores in the five-year Google Trends window.",
     content_list=[
-        "🟢 Positive % means global interest increased.",
-        "🔴 Negative % means global interest declined.",
-        "💡 Use this view to identify which practices are gaining traction — and which are fading.",
+        "🟢 Positive % means the final weekly score is higher than the first.",
+        "🔴 Negative % means the final weekly score is lower than the first.",
+        "💡 Interpret large changes carefully when the starting score is low.",
     ],
     gradient_color=CHAKRA_HEART,
 )
@@ -202,9 +202,9 @@ render_section_card(
     icon="📅",
     content_paragraph="See when each keyword reached its highest level of global interest.",
     content_list=[
-        "📆 Pinpoint cultural events or awareness weeks driving spikes.",
-        "🌍 Spot time-specific behaviors in how people seek stillness.",
-        "🧠 Great for insights, storytelling, or campaign planning.",
+        "📆 Locate the week when each term reached its highest relative score.",
+        "🌍 Use the dates as starting points for further contextual research.",
+        "🧠 Peaks alone do not establish what caused the change.",
     ],
     gradient_color=CHAKRA_HEART,
 )

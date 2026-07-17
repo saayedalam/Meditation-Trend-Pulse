@@ -101,7 +101,7 @@ def _tile_html(href: str, border_color: str, title: str, subtitle: str) -> str:
 
 def render_home_intro_card(
     *,
-    topic_tags: tuple[str, ...] = ("Google Trends", "Python + Streamlit", "Altair Charts", "Weekly Updates"),
+    topic_tags: tuple[str, ...] = ("Google Trends", "Python + Streamlit", "Altair Charts", "Weekly Data"),
 ) -> None:
     """
     Render the overview card with topic tags and navigation tiles.
@@ -122,9 +122,9 @@ def render_home_intro_card(
   <div style="max-width:860px; margin:0 auto; text-align:center;">
     <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:-0.15rem 0 0.8rem 0;">{pills_html}</div>
     <p style="font-size:1.08rem; line-height:1.85; margin:0.2rem 0 0.9rem 0; color:#2e2e2e;">
-      Meditation Trend Pulse is an <strong>interactive, automated dashboard</strong> that visualizes real search behavior around
-      <strong>meditation</strong>, <strong>mindfulness</strong>, and <strong>breathwork</strong>. Explore long-term growth, seasonal patterns,
-      and spikes tied to cultural moments.
+      Meditation Trend Pulse is an <strong>interactive dashboard</strong> that visualizes relative Google search interest in
+      <strong>meditation</strong>, <strong>mindfulness</strong>, and <strong>breathwork</strong>. Explore long-term patterns, seasonal variation,
+      and notable peaks within the published data snapshot.
     </p>
     <style>
       .home-grid {{
@@ -154,7 +154,7 @@ def render_home_intro_card(
 
 def render_home_author_card(
     *,
-    name_html: str = '<a href="https://www.datascienceportfol.io/saayedalam" target="_blank" rel="noopener noreferrer" style="color:#7b3fe4; text-decoration:none;">Saayed Alam</a>',
+    name_html: str = '<a href="https://saayedalam.me" target="_blank" rel="noopener noreferrer" style="color:#7b3fe4; text-decoration:none;">Saayed Alam</a>',
     tagline_html: str = "<em>Data Analyst • Machine Learning Explorer • Interactive Dashboard Creator</em>",
     github_url: str = "https://github.com/saayedalam/Meditation-Trend-Pulse",
     linkedin_url: str = "https://www.linkedin.com/in/saayedalam/",

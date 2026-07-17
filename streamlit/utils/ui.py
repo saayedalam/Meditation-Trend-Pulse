@@ -400,13 +400,13 @@ def render_custom_footer(
           <img src="https://img.icons8.com/ios-glyphs/30/7C3AED/search--v1.png"
                class="footer-watermark-icon" alt="Search Icon" />
           <h4>📊 Understanding the Interest Score</h4>
-          <p>Scores range from <strong>0 to 100</strong> and show how popular a search term was — <strong>relative to its own peak</strong>.</p>
+          <p>Scores range from <strong>0 to 100</strong> and represent relative search interest within the selected terms, geography, and time window.</p>
           <ul>
-            <li><strong>100</strong> = Highest interest ever recorded</li>
-            <li><strong>50</strong> = Half as popular as peak</li>
-            <li><strong>0</strong> = Not enough data</li>
+            <li><strong>100</strong> = Highest relative-interest point in the comparison</li>
+            <li><strong>50</strong> = Half the relative interest of that peak point</li>
+            <li><strong>0</strong> = Low or insufficient sampled search interest</li>
           </ul>
-          <small>This score is normalized — not raw volume — helping you spot peaks, not totals.</small>
+          <small>Scores are normalized and sampled; they are not raw search volumes.</small>
           {last_updated_html(show_last_updated)}
         </div>
         """,

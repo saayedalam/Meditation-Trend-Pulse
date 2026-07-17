@@ -45,9 +45,9 @@ page_header(
 space(1)
 
 intro_html = """
-🧘‍♀️ This page explores how people across the globe are turning to <strong>meditation, mindfulness, breathwork,</strong> and related practices — not just as trends, but as tools for peace and clarity.<br/><br/>
-Sourced from <strong>Google Trends</strong> and updated weekly, this dashboard helps you discover which countries are most engaged with these practices — and how interest is evolving over time.<br/><br/>
-🌐 <span style="color:#5B21B6; font-weight: 600;">Use the filters to explore <strong>top countries by search volume</strong>, view keyword-level breakdowns, and uncover meaningful regional patterns.</span><br/><br/>
+🧘‍♀️ This page compares relative Google search interest in <strong>meditation, mindfulness, breathwork,</strong> and related practices across countries.<br/><br/>
+Sourced from a published <strong>Google Trends</strong> snapshot, the dashboard shows where each keyword represents a comparatively larger share of searches.<br/><br/>
+🌐 <span style="color:#5B21B6; font-weight: 600;">Use the filters to explore <strong>relative interest by country</strong> and view keyword-level regional patterns.</span><br/><br/>
 💡 <em>Whether you're a teacher, entrepreneur, researcher, or simply curious — this tool gives you a peaceful window into global interest in stillness and self-awareness.</em>
 """
 
@@ -71,11 +71,11 @@ render_section_header(
 
 render_section_card(
     icon="🌍",
-    content_paragraph="This bar chart highlights countries showing the strongest interest in your selected meditation keywords.",
+    content_paragraph="This bar chart highlights countries with the highest relative Google Trends scores for the selected keywords.",
     content_list=[
         "🔢 Choose how many countries to view — top 10, 25, or 50 — using the filter below.",
         "🎯 Each bar is grouped by keyword so you can compare interest patterns globally.",
-        "📊 Hover to view total interest and % contribution to global totals.",
+        "📊 Hover to view the normalized score and its share of the displayed score total.",
     ],
     gradient_color=CHAKRA_THROAT,
 )
@@ -126,7 +126,7 @@ else:
             alt.Tooltip("country:N", title="Country"),
             alt.Tooltip("keyword:N", title="Keyword"),
             alt.Tooltip("interest:Q", title="Interest"),
-            alt.Tooltip("percent_of_keyword:Q", title="% of Global Keyword Interest", format=".1f"),
+            alt.Tooltip("percent_of_keyword:Q", title="% of Displayed Score Sum", format=".1f"),
         ],
     ).properties(height=500)
 
@@ -138,14 +138,14 @@ else:
 # Section 2 — Global Totals by Country & Keyword
 # ─────────────────────────────────────────────────────────────
 render_section_header(
-    title="Global Totals by Country & Keyword",
+    title="Country Interest Scores by Keyword",
     emoji="📊",
     color_hex=CHAKRA_THROAT,
 )
 
 render_section_card(
     icon="📦",
-    content_paragraph="This table shows total search interest for each keyword in each country across the full dataset.",
+    content_paragraph="This table shows the normalized Google Trends interest score for each country and keyword.",
     content_list=[
         "🔍 Great for exports or precise filtering by analysts and researchers.",
     ],
@@ -157,15 +157,15 @@ df_total_cleaned = df_total.rename(
     columns={
         "country": "Country",
         "keyword": "Keyword",
-        "total_interest": "Total Interest",
+        "total_interest": "Interest Score",
     }
 )
-df_total_cleaned["Total Interest"] = pd.to_numeric(df_total_cleaned["Total Interest"], errors="coerce")
+df_total_cleaned["Interest Score"] = pd.to_numeric(df_total_cleaned["Interest Score"], errors="coerce")
 
 column_config = {
     "Country": st.column_config.TextColumn(label="Country"),
     "Keyword": st.column_config.TextColumn(label="Keyword"),
-    "Total Interest": st.column_config.NumberColumn(label="Total Interest"),
+    "Interest Score": st.column_config.NumberColumn(label="Interest Score"),
 }
 
 # ##depecreated
@@ -192,17 +192,17 @@ horizontal_rule()
 # Section 3 — Most Frequently Featured Countries
 # ─────────────────────────────────────────────────────────────
 render_section_header(
-    title="Most Frequently Featured Countries",
+    title="Top 5 Countries by Keyword",
     emoji="🌍",
     color_hex=CHAKRA_THROAT,
 )
 
 render_section_card(
     icon="📌",
-    content_paragraph="This section shows the top 5 countries that appear most frequently across all keywords.",
+    content_paragraph="This section lists the five countries with the highest relative-interest scores for each keyword.",
     content_list=[
         "🏅 Country names are paired with flags for easy recognition.",
-        "🔍 Expand each keyword to view its top 5 countries ranked by frequency.",
+        "🔍 Expand each keyword to view its top five countries in the snapshot.",
     ],
     gradient_color=CHAKRA_THROAT,
 )

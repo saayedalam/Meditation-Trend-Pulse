@@ -48,8 +48,8 @@ os.makedirs(os.path.dirname(JOURNAL_PATH), exist_ok=True)
 # ─────────────────────────────────────────────────────────────
 page_header(
     "✨ Final Reflections",
-    "From these insights, we see how meditation and mindfulness trends connect across cultures —"
-    "revealing a shared human search for calm and clarity. Now, take a moment to reflect on what these practices mean in your own life."
+    "A careful summary of the descriptive patterns in this Google Trends snapshot — "
+    "followed by a moment to reflect on what these practices mean in your own life."
 )
 
 # ─────────────────────────────────────────────────────────────
@@ -58,10 +58,10 @@ page_header(
 render_card(
     title_html=f"🔍 What We Noticed {soft_date_span(f'Since {LAST_UPDATED_STR}')}",
     body_html=(
-        "📈 <strong>Breathwork</strong> is becoming a popular gateway into mindfulness, especially after 2020.<br/>"
-        "🌍 Interest in <strong>yoga nidra</strong> has spiked in many non‑Western countries — suggesting a broader spiritual search.<br/>"
-        "🔄 Terms like <strong>guided meditation</strong> are often co‑searched with topics like <em>anxiety</em>, <em>meaning</em>, or <em>sleep</em>.<br/>"
-        "⏳ These patterns reveal a universal desire for <strong>calm, clarity, and connection</strong>."
+        "📈 <strong>Breathwork</strong> ends the five-year window above its low starting score, producing a large start-to-end percentage change.<br/>"
+        "🌍 Country results compare <strong>relative search interest</strong>; they do not measure audience size or overall demand.<br/>"
+        "🔄 Related-query results highlight search associations across terms such as <em>anxiety</em> and <em>sleep</em>.<br/>"
+        "⏳ These patterns are descriptive and should not be treated as evidence of individual motives or causation."
     ),
     color_hex=CHAKRA_ROOT,
     side="left",

@@ -44,10 +44,10 @@ page_header(
 space(1)
 
 intro_html = """
-🧭 This page explores what people frequently search <strong>with</strong> meditation-related keywords — offering insight into their intentions, challenges, and aspirations.<br/><br/>
+🧭 This page explores queries that Google Trends associates <strong>with</strong> meditation-related keywords.<br/><br/>
 Powered by <strong>Google Trends’ related queries</strong>, the visuals below help you identify top co-searches, fast-rising phrases, and common themes across terms like mindfulness, breathwork, and yoga nidra.<br/><br/>
 🧵 <span style="color:#5B21B6; font-weight: 600;">Use the filters to explore <strong>top 10 related queries per keyword</strong>, <strong>rising searches</strong> over time, and <strong>shared queries</strong> across the full spectrum of interest.</span><br/><br/>
-💡 <em>Great for researchers, product builders, teachers — or anyone curious about the emotional and practical drivers behind meditation searches.</em>
+💡 <em>Related queries show search associations; they do not establish an individual searcher's motivation.</em>
 """
 
 render_card(
@@ -78,7 +78,7 @@ col1, col2 = st.columns(2)
 with col1:
     render_section_card(
         icon="🔝",
-        content_paragraph="Shows the top 10 most frequent search queries for each meditation keyword.",
+        content_paragraph="Shows the top 10 related queries reported by Google Trends for each meditation keyword.",
         content_list=[
             "🧠 Commonly co-searched phrases, e.g., “guided meditation for anxiety”.",
             "🎯 Useful for understanding core search intent",
@@ -89,10 +89,10 @@ with col1:
 with col2:
     render_section_card(
         icon="📈",
-        content_paragraph="Shows the fastest-growing search queries from Google Trends “Rising” data.",
+        content_paragraph="Shows queries with the largest growth reported in Google Trends “Rising” data for the snapshot period.",
         content_list=[
-            "🚀 Captures real-time spikes or sudden popularity shifts.",
-            '📊 Scores may exceed 100 — they reflect absolute growth, not normalized values.',
+            "🚀 Highlights growth relative to the preceding comparison period.",
+            '📊 Values above 100 represent percentage growth; very large increases can reflect a low starting point.',
         ],
         gradient_color=CHAKRA_THIRD_EYE,
     )
@@ -144,7 +144,7 @@ render_section_card(
     icon="💬",
     content_paragraph="This section highlights search queries that appear under multiple keywords.",
     content_list=[
-        "♻️ Helps uncover universal themes and overlapping intent across meditation-related terms.",
+        "♻️ Highlights shared themes across meditation-related terms.",
         "🧠 Great for identifying high-impact queries with broad relevance.",
         "🔽 Sorted by number of keyword appearances for clarity.",
     ],
